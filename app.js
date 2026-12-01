@@ -27,10 +27,11 @@ function render() {
   list.replaceChildren();
   const visible = visibleTodos();
 
-  visible.forEach((todo) => {
+  visible.forEach((todo, index) => {
     const item = document.createElement("li");
     item.className = `todo-item${todo.completed ? " completed" : ""}`;
     item.dataset.id = todo.id;
+    item.style.animationDelay = `${Math.min(index * 45, 225)}ms`;
 
     const checkbox = document.createElement("input");
     checkbox.className = "todo-checkbox";
@@ -55,6 +56,9 @@ function render() {
 
   const remaining = todos.filter((todo) => !todo.completed).length;
   count.textContent = `${remaining} ${remaining === 1 ? "task" : "tasks"} left`;
+  count.classList.remove("count-changed");
+  void count.offsetWidth;
+  count.classList.add("count-changed");
   emptyState.hidden = visible.length !== 0;
   clearCompletedButton.hidden = !todos.some((todo) => todo.completed);
 }
@@ -91,9 +95,12 @@ list.addEventListener("click", (event) => {
   const button = event.target.closest(".delete-button");
   if (!button) return;
   const item = button.closest(".todo-item");
-  todos = todos.filter((todo) => todo.id !== item.dataset.id);
-  saveTodos();
-  render();
+  item.classList.add("removing");
+  window.setTimeout(() => {
+    todos = todos.filter((todo) => todo.id !== item.dataset.id);
+    saveTodos();
+    render();
+  }, 220);
 });
 
 filterButtons.forEach((button) => {
@@ -105,9 +112,17 @@ filterButtons.forEach((button) => {
 });
 
 clearCompletedButton.addEventListener("click", () => {
-  todos = todos.filter((todo) => !todo.completed);
-  saveTodos();
-  render();
+  const completedIds = new Set(
+    todos.filter((todo) => todo.completed).map((todo) => todo.id),
+  );
+  list.querySelectorAll(".todo-item").forEach((item) => {
+    if (completedIds.has(item.dataset.id)) item.classList.add("removing");
+  });
+  window.setTimeout(() => {
+    todos = todos.filter((todo) => !todo.completed);
+    saveTodos();
+    render();
+  }, 220);
 });
 
 render();
