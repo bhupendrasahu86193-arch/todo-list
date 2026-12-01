@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Tasks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">TODAY</p>
+          <h1>My Tasks</h1>
+        </div>
+        <p id="task-count" class="task-count" aria-live="polite"></p>
+      </header>
+
+      <form id="todo-form" class="todo-form" autocomplete="off">
+        <label class="sr-only" for="todo-input">Add a task</label>
+        <input
+          id="todo-input"
+          type="text"
+          maxlength="120"
+          placeholder="What needs to be done?"
+        />
+        <button type="submit" aria-label="Add task">Add</button>
+      </form>
+
+      <nav class="filters" aria-label="Filter tasks">
+        <button class="filter active" type="button" data-filter="all">All</button>
+        <button class="filter" type="button" data-filter="active">Active</button>
+        <button class="filter" type="button" data-filter="completed">Completed</button>
+      </nav>
+
+      <ul id="todo-list" class="todo-list" aria-label="Task list"></ul>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </div>
+        <p>No tasks here</p>
+      </div>
+
+      <footer class="app-footer">
+        <button id="clear-completed" class="clear-button" type="button">
+          Clear completed
+        </button>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
