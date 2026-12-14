@@ -2,7 +2,7 @@
   color-scheme: light;
   font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: #f4f1eb;
-  color: redgba(38, 40, 33, 0.88);
+  color: rgba(38, 40, 33, 0.88);
   font-synthesis: none;
 }
 

@@ -35,7 +35,7 @@ Then visit `http://localhost:4173`.
 ```text
 todo-list/
 ├── index.html
-├── styles.css
+├── style.css
 ├── app.js
 └── README.md
 ```
